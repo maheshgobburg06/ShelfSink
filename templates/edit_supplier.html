@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Edit Supplier - ShelfSink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="form-page">
+
+    <div class="form-card">
+
+        <h1>Edit Supplier</h1>
+
+        <p>Update supplier information</p>
+
+        <form method="POST">
+
+            <label>Supplier Name</label>
+
+            <input type="text"
+                   name="supplier_name"
+                   value="{{ supplier.supplier_name }}"
+                   required>
+
+
+            <label>Contact</label>
+
+            <input type="text"
+                   name="contact"
+                   value="{{ supplier.contact or '' }}">
+
+
+            <label>Email</label>
+
+            <input type="email"
+                   name="email"
+                   value="{{ supplier.email or '' }}">
+
+
+            <label>Address</label>
+
+            <textarea
+                name="address"
+                rows="4">{{ supplier.address or '' }}</textarea>
+
+
+            <div class="form-actions">
+
+                <a href="{{ url_for('suppliers') }}"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="add-btn">
+                    Update Supplier
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

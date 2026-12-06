@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Stock - ShelfSink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            ShelfSink
+        </div>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('items') }}">
+            Items
+        </a>
+
+        <a href="{{ url_for('categories') }}">
+            Categories
+        </a>
+
+        <a href="{{ url_for('suppliers') }}">
+            Suppliers
+        </a>
+
+        <a href="{{ url_for('stock') }}"
+           class="active">
+            Stock
+        </a>
+
+        <a href="{{ url_for('reports') }}">Reports</a>
+
+        <a href="{{ url_for('logout') }}"
+           class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Stock Management</h1>
+                <p>Manage stock in and stock out</p>
+            </div>
+
+        </div>
+
+
+        <!-- Stock Form -->
+
+        <div class="form-card">
+
+            <h2>Stock Transaction</h2>
+
+            <form method="POST">
+
+                <label>Select Item</label>
+
+                <select name="item_id" required>
+
+                    <option value="">
+                        Select Item
+                    </option>
+
+                    {% for item in items %}
+
+                    <option value="{{ item.item_id }}">
+
+                        {{ item.item_name }}
+                        (Current Stock: {{ item.quantity }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+
+                <label>Transaction Type</label>
+
+                <select name="transaction_type" required>
+
+                    <option value="IN">
+                        Stock In
+                    </option>
+
+                    <option value="OUT">
+                        Stock Out
+                    </option>
+
+                </select>
+
+
+                <label>Quantity</label>
+
+                <input type="number"
+                       name="quantity"
+                       min="1"
+                       required>
+
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            class="add-btn">
+                        Update Stock
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Transaction History -->
+
+        <div class="table-container stock-history">
+
+            <h2>Transaction History</h2>
+
+            <br>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>User</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                {% for transaction in transactions %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction.transaction_id }}
+                        </td>
+
+                        <td>
+                            {{ transaction.item_name }}
+                        </td>
+
+                        <td>
+                            {{ transaction.name }}
+                        </td>
+
+                        <td>
+
+                            {% if transaction.transaction_type == "IN" %}
+
+                                <span class="status good">
+                                    Stock In
+                                </span>
+
+                            {% else %}
+
+                                <span class="status low">
+                                    Stock Out
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ transaction.quantity }}
+                        </td>
+
+                        <td>
+                            {{ transaction.transaction_date }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="6">
+                            No transactions yet.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

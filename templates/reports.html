@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Reports - ShelfSink</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            ShelfSink
+        </div>
+
+        <a href="{{ url_for('dashboard') }}">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('items') }}">
+            Items
+        </a>
+
+        <a href="{{ url_for('categories') }}">
+            Categories
+        </a>
+
+        <a href="{{ url_for('suppliers') }}">
+            Suppliers
+        </a>
+
+        <a href="{{ url_for('stock') }}">
+            Stock
+        </a>
+
+        <a href="{{ url_for('reports') }}"
+           class="active">
+            Reports
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="logout">
+            Logout
+        </a>
+
+    </div>
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Reports</h1>
+                <p>Inventory summary and stock activity</p>
+            </div>
+
+        </div>
+
+
+        <!-- Summary Cards -->
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <h3>Total Items</h3>
+                <h2>{{ total_items }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Stock</h3>
+                <h2>{{ total_stock }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Categories</h3>
+                <h2>{{ total_categories }}</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Suppliers</h3>
+                <h2>{{ total_suppliers }}</h2>
+            </div>
+
+        </div>
+
+
+        <!-- Low Stock -->
+
+        <div class="table-container report-section">
+
+            <h2>Low Stock Items</h2>
+
+            <br>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Quantity</th>
+                        <th>Minimum Stock</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for item in low_stock_items %}
+
+                    <tr>
+
+                        <td>
+                            {{ item.item_id }}
+                        </td>
+
+                        <td>
+                            {{ item.item_name }}
+                        </td>
+
+                        <td>
+                            {{ item.quantity }}
+                        </td>
+
+                        <td>
+                            {{ item.minimum_stock }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="4">
+                            No low-stock items.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- Recent Transactions -->
+
+        <div class="table-container report-section">
+
+            <h2>Recent Stock Transactions</h2>
+
+            <br>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>User</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                        <th>Date</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for transaction in recent_transactions %}
+
+                    <tr>
+
+                        <td>
+                            {{ transaction.transaction_id }}
+                        </td>
+
+                        <td>
+                            {{ transaction.item_name }}
+                        </td>
+
+                        <td>
+                            {{ transaction.name }}
+                        </td>
+
+                        <td>
+
+                            {% if transaction.transaction_type == "IN" %}
+
+                                <span class="status good">
+                                    Stock In
+                                </span>
+
+                            {% else %}
+
+                                <span class="status low">
+                                    Stock Out
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ transaction.quantity }}
+                        </td>
+
+                        <td>
+                            {{ transaction.transaction_date }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="6">
+                            No transactions found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

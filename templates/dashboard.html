@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShelfSink - Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+
+            <div>
+                <h2>ShelfSink</h2>
+                <span>Inventory System</span>
+            </div>
+        </div>
+
+        <nav>
+
+            <a href="/dashboard" class="active">
+                
+                Dashboard
+            </a>
+
+            <a href="/items">
+                
+                Items
+            </a>
+<a href="{{ url_for('categories') }}">
+    
+    Categories</a>
+
+            <a href="{{ url_for('suppliers') }}">
+                Suppliers
+            </a>
+
+            <a href="{{ url_for('stock') }}">
+                
+                Stock
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                
+                Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="/logout" class="logout">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Top Bar -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your inventory efficiently.</p>
+            </div>
+
+            <div class="user">
+
+                <div class="avatar">
+                    {{ name[0]|upper }}
+                </div>
+
+                <div>
+                    <strong>{{ name }}</strong>
+                    <small>User</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome -->
+        <section class="welcome">
+
+            <p class="small-title">WELCOME BACK</p>
+
+            <h2>Hello, {{ name }} 👋</h2>
+
+            <p>
+                Here's what's happening with your inventory today.
+            </p>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stats">
+
+            <div class="card">
+
+                <div class="card-icon">
+                    📦
+                </div>
+
+                <div>
+                    <p>Total Items</p>
+                    <h2>{{ total_items }}</h2>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    ▤
+                </div>
+
+                <div>
+                    <p>Categories</p>
+                   <h2>{{ total_categories }}</h2>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🚚
+                </div>
+
+                <div>
+                    <p>Suppliers</p>
+                    <h2>{{ total_suppliers }}</h2>
+                </div>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon warning">
+                    ⚠
+                </div>
+
+                <div>
+                    <p>Low Stock</p>
+                   <h2>{{ low_stock }}</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Recent Transactions -->
+        <section class="content-card">
+
+            <div class="section-header">
+
+                <div>
+                    <h2>Recent Transactions</h2>
+                    <p>Latest inventory activities</p>
+                </div>
+
+                <button class="view-btn">
+                    View All
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Item</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>User</th>
+                            <th>Date</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>Keyboard</td>
+
+                            <td>
+                                <span class="badge in">
+                                    Stock In
+                                </span>
+                            </td>
+
+                            <td>+10</td>
+
+                            <td>{{ name }}</td>
+
+                            <td>14 Sep 2026</td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>USB Cable</td>
+
+                            <td>
+                                <span class="badge out">
+                                    Stock Out
+                                </span>
+                            </td>
+
+                            <td>-5</td>
+
+                            <td>{{ name }}</td>
+
+                            <td>14 Sep 2026</td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>
